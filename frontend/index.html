@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lista Zadań</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <div>
+          <p class="eyebrow">Panel zadań</p>
+          <h1>Lista Zadań</h1>
+        </div>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Przelacz tryb ciemny">
+          Tryb ciemny
+        </button>
+      </header>
+
+      <main>
+        <section class="task-form-section" aria-labelledby="formTitle">
+          <h2 id="formTitle">Dodaj zadanie</h2>
+          <form class="task-form" id="taskForm">
+            <label>
+              Tytuł
+              <input id="taskTitle" name="title" type="text" maxlength="80" required />
+            </label>
+            <label>
+              Opis
+              <textarea id="taskDescription" name="description" rows="3" maxlength="220" required></textarea>
+            </label>
+            <div class="form-grid">
+              <label>
+                Status
+                <select id="taskStatus" name="status">
+                  <option value="todo">Niewykonane</option>
+                  <option value="done">Wykonane</option>
+                </select>
+              </label>
+              <label>
+                Priorytet
+                <select id="taskPriority" name="priority">
+                  <option value="high">Wysoki</option>
+                  <option value="medium" selected>Średni</option>
+                  <option value="low">Niski</option>
+                </select>
+              </label>
+              <label>
+                Termin
+                <input id="taskDueDate" name="dueDate" type="date" />
+              </label>
+            </div>
+            <button class="primary-button" type="submit">Dodaj zadanie</button>
+          </form>
+        </section>
+
+        <section class="task-list-section" aria-labelledby="listTitle">
+          <div class="section-heading">
+            <div>
+              <h2 id="listTitle">Zadania</h2>
+              <p id="taskCounter">0 zadań</p>
+            </div>
+            <div class="filters" aria-label="Filtrowanie zadań">
+              <select id="statusFilter" aria-label="Filtr statusu">
+                <option value="all">Wszystkie</option>
+                <option value="done">Wykonane</option>
+                <option value="todo">Niewykonane</option>
+              </select>
+              <select id="priorityFilter" aria-label="Filtr priorytetu">
+                <option value="all">Każdy priorytet</option>
+                <option value="high">Wysoki</option>
+                <option value="medium">Średni</option>
+                <option value="low">Niski</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="message" id="message" role="status" aria-live="polite"></div>
+          <div class="empty-state" id="emptyState">
+            <h3>Brak zadań do wyświetlenia</h3>
+            <p>Dodaj pierwsze zadanie albo zmień filtry widoku.</p>
+          </div>
+          <div class="task-list" id="taskList"></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
